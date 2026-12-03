@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>Digital Network WiFi</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--navy:#071a35;--blue:#1267d6;--cyan:#31c5e8;--ink:#10213b;--muted:#65758b;--bg:#f3f7fc;--line:#e2eaf3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(130deg,#071a35,#104b91);color:white;padding:22px 18px 30px;border-radius:0 0 26px 26px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:23px}
+.brand{font-weight:800;font-size:18px}.status{margin-left:auto;font-size:12px;background:#123e34;color:#8ff0c2;padding:6px 10px;border-radius:30px}
+h1{font-size:27px;line-height:1.3;margin:24px 0 8px}.sub{color:#d7e8ff;font-size:14px;line-height:1.6;max-width:560px}
+main{max-width:980px;margin:-12px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 8px 25px #183b6310}
+.section-title{font-size:18px;font-weight:800;margin:0 0 14px}.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.pkg{border:1.5px solid var(--line);border-radius:15px;padding:15px;text-align:left;background:white;cursor:pointer;color:var(--ink)}
+.pkg.selected{border-color:var(--blue);background:#f0f6ff;box-shadow:0 0 0 2px #1267d61a}
+.pkg b{display:block;font-size:16px}.price{font-size:25px;font-weight:850;color:var(--blue);margin:7px 0 2px}.hint{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;padding:13px 16px;background:var(--blue);color:white;font-weight:750;font-size:15px;cursor:pointer}
+button.secondary{background:#eaf1fa;color:#17416e}button:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%;margin-top:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #d5e0ec;border-radius:10px;padding:12px;font:inherit;background:white}
+.note{font-size:12px;line-height:1.6;color:var(--muted)}.paybox{background:#f5f9ff;border:1px dashed #b9cce2;padding:13px;border-radius:13px;margin:12px 0}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.tabs .active{background:var(--navy)}
+.hidden{display:none!important}.tag{display:inline-block;padding:5px 9px;border-radius:30px;background:#eaf7f1;color:#14764d;font-size:11px;font-weight:700}
+footer{text-align:center;color:#718096;font-size:12px;padding:10px 20px 30px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10213b;color:white;padding:12px 16px;border-radius:12px;display:none;max-width:90%;z-index:9}
+.admin-row{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+@media(min-width:650px){.packages{grid-template-columns:repeat(4,1fr)}h1{font-size:34px}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="logo">📶</div><div class="brand">Digital Network</div><div class="status">● WiFi Service</div></div>
+ <h1>দ্রুতগতির ইন্টারনেট,<br>সাশ্রয়ী দামে!</h1>
+ <div class="sub">আপনার প্রয়োজন অনুযায়ী প্যাকেজ বেছে নিন। পেমেন্টের তথ্য জমা দিলে অ্যাডমিন যাচাই করে সংযোগের নির্দেশনা দেবেন।</div>
+</div></header>
+<main>
+ <div class="panel">
+  <div class="section-title">ইন্টারনেট প্যাকেজ</div>
+  <div class="packages" id="packages">
+   <button class="pkg selected" data-name="৩০ মিনিট" data-price="5"><b>৩০ মিনিট</b><div class="price">৳৫</div><div class="hint">স্বল্প সময়ের জন্য</div></button>
+   <button class="pkg" data-name="১ ঘণ্টা" data-price="10"><b>১ ঘণ্টা</b><div class="price">৳১০</div><div class="hint">১ ঘণ্টা ব্যবহার</div></button>
+   <button class="pkg" data-name="১ দিন" data-price="30"><b>১ দিন</b><div class="price">৳৩০</div><div class="hint">২৪ ঘণ্টা</div></button>
+   <button class="pkg" data-name="৭ দিন" data-price="100"><b>৭ দিন</b><div class="price">৳১০০</div><div class="hint">সাপ্তাহিক প্যাকেজ</div></button>
+  </div>
+  <button class="full" id="buyBtn">প্যাকেজ কিনুন</button>
+  <p class="note">প্যাকেজের মূল্য ও মেয়াদ নমুনা হিসেবে দেওয়া হয়েছে। চালুর আগে নিজের মতো পরিবর্তন করুন।</p>
+ </div>
+
+ <div class="panel hidden" id="checkout">
+  <div class="section-title">পেমেন্ট তথ্য জমা দিন</div>
+  <div class="paybox"><b id="chosen"></b><div class="price" id="chosenPrice"></div>
+   <p class="note">বিকাশ/নগদ নম্বর এখানে ব্যবসার নম্বর বসিয়ে নিন। টাকা পাঠানোর আগে নম্বর নিশ্চিত করুন।</p>
+   <div class="row"><div><b>বিকাশ:</b> <span id="bkash">01315868019</span></div><div><b>নগদ:</b> <span id="nagad">01315868019</span></div></div>
+  </div>
+  <form id="orderForm">
+   <label>আপনার নাম</label><input id="customer" required placeholder="নাম লিখুন">
+   <label>মোবাইল নম্বর</label><input id="phone" required inputmode="tel" placeholder="01XXXXXXXXX">
+   <label>পেমেন্ট মাধ্যম</label><select id="method"><option>bKash</option><option>Nagad</option></select>
+   <label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="sender" required inputmode="tel" placeholder="01XXXXXXXXX">
+   <label>Transaction ID</label><input id="trx" required placeholder="TrxID লিখুন">
+   <button class="full" type="submit">অর্ডার জমা দিন</button>
+  </form>
+  <p class="note">এই ডেমোতে অর্ডার শুধু এই ব্রাউজারের Local Storage-এ থাকবে। এটি বাস্তব পেমেন্ট যাচাই বা টাকা গ্রহণ করে না।</p>
+ </div>
+
+ <div class="panel">
+  <div class="tabs"><button class="active" id="customerTab">গ্রাহক</button><button class="secondary" id="adminTab">অ্যাডমিন</button></div>
+  <div id="customerInfo"><div class="section-title">WiFi-তে যুক্ত হবেন যেভাবে</div>
+   <ol class="note"><li>ফোনের WiFi চালু করুন।</li><li><b>Digital Network</b> নির্বাচন করুন।</li><li>পেমেন্ট জমা দিয়ে অ্যাডমিনের অনুমোদনের অপেক্ষা করুন।</li></ol>
+   <span class="tag">Hotspot নাম: Digital Network</span>
+  </div>
+  <div id="adminPanel" class="hidden">
+   <div class="section-title">অ্যাডমিন অর্ডার তালিকা</div>
+   <label>ডেমো অ্যাডমিন PIN</label><input id="pin" type="password" placeholder="PIN লিখুন">
+   <button class="full" id="login">অর্ডার দেখুন</button>
+   <div id="orders" class="hidden"></div>
+   <p class="note">ডেমো PIN: 1234। প্রকাশিত ওয়েবসাইটে এই PIN নিরাপদ নয়; বাস্তব অ্যাডমিন লগইনের জন্য backend প্রয়োজন।</p>
+  </div>
+ </div>
+</main>
+<footer>© Digital Network WiFi · Customer support: 01315868019</footer>
+<div id="toast"></div>
+<script>
+let selected={name:"৩০ মিনিট",price:5};
+const $=id=>document.getElementById(id);
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
+document.querySelectorAll('.pkg').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected={name:b.dataset.name,price:Number(b.dataset.price)}}));
+$('buyBtn').onclick=()=>{$('chosen').textContent=selected.name;$('chosenPrice').textContent='৳'+selected.price;$('checkout').classList.remove('hidden');$('checkout').scrollIntoView({behavior:'smooth'})};
+$('orderForm').onsubmit=e=>{e.preventDefault();let list=JSON.parse(localStorage.getItem('dn_orders')||'[]');let order={id:'DN'+Date.now().toString().slice(-7),name:$('customer').value,phone:$('phone').value,package:selected.name,price:selected.price,method:$('method').value,sender:$('sender').value,trx:$('trx').value,status:'Pending',date:new Date().toLocaleString('bn-BD')};list.unshift(order);localStorage.setItem('dn_orders',JSON.stringify(list));e.target.reset();toast('ডেমো অর্ডার জমা হয়েছে। অ্যাডমিন যাচাই করবেন।');$('checkout').classList.add('hidden')};
+$('customerTab').onclick=()=>{ $('customerInfo').classList.remove('hidden');$('adminPanel').classList.add('hidden');$('customerTab').className='active';$('adminTab').className='secondary'};
+$('adminTab').onclick=()=>{ $('customerInfo').classList.add('hidden');$('adminPanel').classList.remove('hidden');$('adminTab').className='active';$('customerTab').className='secondary'};
+$('login').onclick=()=>{if($('pin').value!=='1234'){toast('ভুল PIN');return}let list=JSON.parse(localStorage.getItem('dn_orders')||'[]');$('orders').classList.remove('hidden');$('orders').innerHTML=list.length?list.map(o=>`<div class="admin-row"><b>${o.name}</b> · ${o.package} · ৳${o.price}<br>ফোন: ${o.phone}<br>${o.method} · TrxID: ${o.trx}<br><span class="tag">${o.status}</span> <button style="padding:7px 10px;font-size:12px" onclick="approve('${o.id}')">অনুমোদন</button></div>`).join(''):'এখনো কোনো অর্ডার নেই।'};
+window.approve=id=>{let list=JSON.parse(localStorage.getItem('dn_orders')||'[]');list=list.map(o=>o.id===id?{...o,status:'Approved'}:o);localStorage.setItem('dn_orders',JSON.stringify(list));$('login').click();toast('ডেমোতে অনুমোদন করা হয়েছে')};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
